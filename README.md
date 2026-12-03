@@ -30,8 +30,8 @@ The Java artifact isn't on Maven Central either. After building, generate the js
 ```bash
 npm run package    # runs jsii-pacmak, emits the Maven artifact under dist/java
 mvn install:install-file \
-  -Dfile=dist/java/net/koderllc/cross-region-resource/0.1.1/cross-region-resource-0.1.2.jar \
-  -DpomFile=dist/java/net/koderllc/cross-region-resource/0.1.1/cross-region-resource-0.1.2.pom
+  -Dfile=dist/java/net/koderllc/cross-region-resource/0.1.3/cross-region-resource-0.1.3.jar \
+  -DpomFile=dist/java/net/koderllc/cross-region-resource/0.1.3/cross-region-resource-0.1.3.pom
 ```
 
 Then depend on it from your own project:
@@ -40,12 +40,12 @@ Then depend on it from your own project:
 <dependency>
   <groupId>net.koderllc</groupId>
   <artifactId>cross-region-resource</artifactId>
-  <version>0.1.1</version>
+  <version>0.1.3</version>
 </dependency>
 ```
 
 **Prerequisites:**
-- AWS CDK v2 — `aws-cdk-lib` `2.271.0` and `constructs` `10.8.1`, pinned to exact versions as required by jsii
+- AWS CDK v2 — `aws-cdk-lib` `2.278.0` and `constructs` `10.8.1`, pinned to exact versions as required by jsii
 - Buckets must be versioned for S3 replication — the provided `CrossRegionResourceStack` enables this automatically.
 
 ---
