@@ -3,8 +3,8 @@ import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { Construct } from 'constructs';
 
-interface CrossRegionResourceStackProps extends cdk.StackProps {
-  bucketName: string;
+export interface CrossRegionResourceStackProps extends cdk.StackProps {
+  readonly bucketName: string;
 }
 
 export class CrossRegionResourceStack extends cdk.Stack {

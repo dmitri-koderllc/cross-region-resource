@@ -1,24 +1,36 @@
 {
-  "name": "cross-region-resource",
-  "version": "0.1.3",
+  "name": "@koderllc/cross-region-resource",
+  "version": "0.1.4",
+  "description": "AWS CDK constructs for cross-region replication using S3 cross-region bucket replication",
+  "stability": "experimental",
   "author": {
     "name": "Dmitri Poujlivyi",
     "email": "dmitri.poujlivyi@gmail.com"
   },
   "repository": {
     "type": "git",
-    "url": "https://bitbucket.org/dmninaz/cross-region-resource.git"
+    "url": "https://github.com/dmitri-koderllc/cross-region-resource.git"
   },
+  "homepage": "https://github.com/dmitri-koderllc/cross-region-resource",
+  "bugs": {
+    "url": "https://github.com/dmitri-koderllc/cross-region-resource/issues"
+  },
+  "keywords": [
+    "aws",
+    "cdk",
+    "cross-region",
+    "replication",
+    "s3",
+    "construct"
+  ],
   "license": "GPL-3.0-only",
   "files": [
-    "lib",
+    "lib/**/*.js",
+    "lib/**/*.d.ts",
     ".jsii"
   ],
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
-  "bin": {
-    "cross-region-resource": "bin/cross-region-resource.js"
-  },
   "scripts": {
     "build": "tsc && jsii && esbuild lib/cross-region-reader.handler.ts --bundle --platform=node --target=node22 --external:@aws-sdk/client-s3 --outfile=lib/handlers/reader.js && esbuild lib/cross-region-writer.handler.ts --bundle --platform=node --target=node22 --external:@aws-sdk/client-s3 --outfile=lib/handlers/writer.js",
     "watch": "jsii --watch",

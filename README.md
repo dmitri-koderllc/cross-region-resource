@@ -1,51 +1,47 @@
 # 🌍 AWS Multi-Region S3 Sync Constructs
+[![npm](https://img.shields.io/npm/v/@koderllc/cross-region-resource)](https://www.npmjs.com/package/@koderllc/cross-region-resource)
 
 An AWS CDK project that establishes cross-region S3 bucket synchronization along with reusable reader and writer constructs for seamless cross-region resource sharing.
 
 ## 🤔 Why
-- Is it better than AWS built-in cross region? No.
+- Is it better than AWS built-in cross region? Probably not.
 - Why then? Because I was curious how to get it to work.
 
 ---
 
 ## 📦 Installation
 
-> **Not published to npm or Maven (yet).** This package isn't on any registry — use it by checking out the repo locally. If there's demand, I'll publish it.
-
+```bash
+npm install @koderllc/cross-region-resource
+```
+> **Version alignment:** This package needs `aws-cdk-lib` `^2.278.0` and `constructs` `^10.8.1` (peer dependencies). If your project pins an older `aws-cdk-lib`, npm fails with `ERESOLVE unable to resolve dependency tree`. Upgrade `aws-cdk-lib`, or install with `--legacy-peer-deps` at your own risk. A caret range such as `^2.270.0` is upgraded automatically.
+To build from source instead:
 ```bash
 git clone https://github.com/dmitri-koderllc/cross-region-resource.git
 cd cross-region-resource
 npm install
 npm run build
 ```
-
-Then reference it from your CDK app as a local dependency (e.g. `npm install /path/to/cross-region-resource` or a local `file:` path in your `package.json`).
-
-> **Version alignment:** When installing locally, make sure your consuming project uses the same `aws-cdk-lib` and `constructs` versions this package is built against (see below). `aws-cdk-lib` ships bundled dependencies, and a version mismatch can crash npm's install with `Cannot read properties of null (reading 'resolve')`.
-
-### Java (local Maven repository)
-
-The Java artifact isn't on Maven Central either. After building, generate the jsii Java package and install it into your local Maven repository:
-
-```bash
-npm run package    # runs jsii-pacmak, emits the Maven artifact under dist/java
-mvn install:install-file \
-  -Dfile=dist/java/net/koderllc/cross-region-resource/0.1.3/cross-region-resource-0.1.3.jar \
-  -DpomFile=dist/java/net/koderllc/cross-region-resource/0.1.3/cross-region-resource-0.1.3.pom
-```
-
-Then depend on it from your own project:
-
+Then reference your local build from your CDK app (e.g. `npm install /path/to/cross-region-resource` or a local `file:` path in your `package.json`).
+> **Local installs:** Use the same `aws-cdk-lib` and `constructs` versions this package is built against (see below). `aws-cdk-lib` ships bundled dependencies, and a version mismatch can crash npm's install with `Cannot read properties of null (reading 'resolve')`.
+### Java (Maven Central)
+Add the dependency to your `pom.xml`:
 ```xml
 <dependency>
   <groupId>net.koderllc</groupId>
   <artifactId>cross-region-resource</artifactId>
-  <version>0.1.3</version>
+  <version>0.1.4</version>
 </dependency>
 ```
-
+To build from source instead, generate the jsii Java package and install it into your local Maven repository (requires a full JDK, 17 or newer, not just a JRE):
+```bash
+npm run package    # runs jsii-pacmak, emits the Maven artifact under dist/java
+mvn install:install-file \
+  -Dfile=dist/java/net/koderllc/cross-region-resource/0.1.4/cross-region-resource-0.1.4.jar \
+  -DpomFile=dist/java/net/koderllc/cross-region-resource/0.1.4/cross-region-resource-0.1.4.pom
+```
 **Prerequisites:**
-- AWS CDK v2 — `aws-cdk-lib` `2.278.0` and `constructs` `10.8.1`, pinned to exact versions as required by jsii
+- AWS CDK v2 — `aws-cdk-lib` `^2.278.0` and `constructs` `^10.8.1`, built and tested against exactly `2.278.0` and `10.8.1`
 - Buckets must be versioned for S3 replication — the provided `CrossRegionResourceStack` enables this automatically.
 
 ---
@@ -103,7 +99,7 @@ Once the core synchronization infrastructure is deployed, import and use the pre
 The Writer construct puts your data or resource identifiers into the synchronized bucket in the current stack's region. S3 then replicates it outward.
 
 ```typescript
-import { CrossRegionReplicationWriter } from 'cross-region-resource';
+import { CrossRegionReplicationWriter } from '@koderllc/cross-region-resource';
 
 new CrossRegionReplicationWriter(this, 'MyResourceWriter', {
   fileKey: 'sync-file-name',
@@ -120,7 +116,7 @@ new CrossRegionReplicationWriter(this, 'MyResourceWriter', {
 After S3 replication copies the file into the destination region's bucket, the Reader construct reads that replicated data natively within the region.
 
 ```typescript
-import { CrossRegionReplicationReader } from 'cross-region-resource';
+import { CrossRegionReplicationReader } from '@koderllc/cross-region-resource';
 
 const reader = new CrossRegionReplicationReader(this, 'MyResourceReader', {
   fileKeys: ['sync-file-name', 'other-sync-file-name']
